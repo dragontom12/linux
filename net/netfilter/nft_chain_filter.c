@@ -464,6 +464,7 @@ int __init nft_chain_filter_init(void)
 {
 	int err;
 
+printk("******************* In nft_chain_filter_init\n");
 	err = nft_chain_filter_netdev_init();
 	if (err < 0)
 		return err;

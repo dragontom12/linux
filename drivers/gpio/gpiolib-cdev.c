@@ -759,7 +759,7 @@ static irqreturn_t edge_irq_thread(int irq, void *p)
 	struct line *line = p;
 	struct linereq *lr = line->req;
 	struct gpio_v2_line_event le;
-
+printk("***************** In edge_irq_thread : irq = %d\n", irq);
 	/* Do not leak kernel stack to userspace */
 	memset(&le, 0, sizeof(le));
 
@@ -1033,7 +1033,7 @@ static int edge_detector_setup(struct line *line,
 	u64 eflags;
 	int irq, ret;
 	char *label;
-
+printk("**************** IN edge_detector_setup \n");
 	eflags = edflags & GPIO_V2_LINE_EDGE_FLAGS;
 	if (eflags) {
 		ret = edge_detector_fifo_init(line->req);
@@ -1500,7 +1500,7 @@ static __poll_t linereq_poll(struct file *file,
 {
 	struct linereq *lr = file->private_data;
 	__poll_t events = 0;
-
+printk("************** in linereq_poll\n");
 	guard(srcu)(&lr->gdev->srcu);
 
 	if (!rcu_access_pointer(lr->gdev->chip))
@@ -1632,7 +1632,7 @@ static int linereq_create(struct gpio_device *gdev, void __user *ip)
 	u64 flags, edflags;
 	unsigned int i;
 	int fd, ret;
-
+printk("**************In linereq_create\n");
 	if (copy_from_user(&ulr, ip, sizeof(ulr)))
 		return -EFAULT;
 

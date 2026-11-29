@@ -642,7 +642,7 @@ void __icmp_send(struct sk_buff *skb_in, int type, int code, __be32 info,
 	u32 mark;
 	struct net *net;
 	struct sock *sk;
-
+printk("*********** in __icmp_send\n");
 	if (!rt)
 		return;
 

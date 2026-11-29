@@ -219,6 +219,7 @@ static int pollwake(wait_queue_entry_t *wait, unsigned mode, int sync, void *key
 static void __pollwait(struct file *filp, wait_queue_head_t *wait_address,
 				poll_table *p)
 {
+//printk("*********** in __pollwait\n");
 	struct poll_wqueues *pwq = container_of(p, struct poll_wqueues, pt);
 	struct poll_table_entry *entry = poll_get_entry(pwq);
 	if (!entry)

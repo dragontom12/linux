@@ -720,6 +720,8 @@ static void rp1_set_value(struct rp1_pin_info *pin, int value)
 
 static int rp1_gpio_get(struct gpio_chip *chip, unsigned offset)
 {
+
+printk("**************In rp1_gpio_get : offset : %u\n", offset);
 	struct rp1_pin_info *pin = rp1_get_pin(chip, offset);
 	int ret;
 
