@@ -1,0 +1,42 @@
+#include "bcm2712-rpi-5-b.dts"
+
+/ {
+    model = "Raspberry Pi 5 Custom BSP" ;
+
+    gpio-irq {
+        compatible = "custom,gpio-irq";
+        input-gpios = <&rp1_gpio 17 GPIO_ACTIVE_HIGH>;
+    };
+
+};
+
+
+&spidev0 {
+    status = "disabled";
+};
+
+&spi0 {
+
+    status = "okay";
+    
+    adc@0 {
+        compatible = "custom,mcp3008-adc";
+        reg = <0>;
+        spi-max-frequency = <500000>;
+        status = "okay";
+    };
+};
+
+
+&i2c1 {
+
+    status = "okay";
+    
+    eeprom@17 {
+        compatible = "me,pico_eeprom";
+        reg = <0x17>;
+        status = "okay";
+    };
+};
+
+
